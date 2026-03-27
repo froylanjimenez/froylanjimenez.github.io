@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,11 +13,15 @@
   <div class="nav-inner">
     <a class="site-title" href="index.html">Froylan Jiménez</a>
     <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="research.html">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="projects.html">Projects</a>
+      <a href="index.html" class="active" data-i18n="nav.home">Home</a>
+      <a href="research.html" data-i18n="nav.research">Research</a>
+      <a href="teaching.html" data-i18n="nav.teaching">Teaching</a>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
     </nav>
+    <button id="lang-toggle" onclick="toggleLang()"
+      style="font-size:14px;font-weight:500;color:#1a73e8;padding:6px 14px;
+             border-radius:20px;border:none;background:#e8f0fe;cursor:pointer;
+             font-family:inherit;transition:background 0.15s;margin-left:4px;">ES</button>
   </div>
 </header>
 
@@ -29,12 +33,12 @@
     <div class="avatar">FJ</div>
 
     <h1>Froylan José Jiménez Sánchez</h1>
-    <p class="subtitle">
+    <p class="subtitle" data-i18n="hero.subtitle">
       PhD Student in Engineering · EAFIT University &nbsp;|&nbsp;
       Data Analyst &amp; Applied Statistician
     </p>
 
-    <p class="bio">
+    <p class="bio" data-i18n="hero.bio">
       I was born and grew up in Colombia. I am currently a PhD candidate in
       Engineering at EAFIT University, where my research focuses on machine
       learning applied to spectral and sensor data. Before starting the PhD,
@@ -59,8 +63,8 @@
 
   <!-- Sobre mí -->
   <section class="content-section">
-    <h2>About</h2>
-    <p style="margin-top:14px; font-size:15px; color:#3c4043;">
+    <h2 data-i18n="about.title">About</h2>
+    <p style="margin-top:14px; font-size:15px; color:#3c4043;" data-i18n="about.p1">
       My work sits at the intersection of statistics, machine learning, and
       applied data analysis. During my PhD I have worked with hyperspectral
       imaging and bioimpedance data to build non-destructive quality assessment
@@ -68,7 +72,7 @@
       data tools: interactive dashboards, automated reporting pipelines, and
       web platforms that make data accessible to non-technical audiences.
     </p>
-    <p style="margin-top:12px; font-size:15px; color:#3c4043;">
+    <p style="margin-top:12px; font-size:15px; color:#3c4043;" data-i18n="about.p2">
       I am open to collaborations and opportunities in analytics, BI, and
       applied data science.
     </p>
@@ -76,8 +80,8 @@
 
   <!-- Intereses -->
   <section class="content-section">
-    <h2>Interests</h2>
-    <p class="interests" style="margin-top:14px;">
+    <h2 data-i18n="interests.title">Interests</h2>
+    <p class="interests" style="margin-top:14px;" data-i18n="interests.list">
       Machine learning &amp; statistical modeling &nbsp;·&nbsp;
       Data visualization &nbsp;·&nbsp;
       Educational technology &nbsp;·&nbsp;
@@ -88,29 +92,29 @@
 
   <!-- Educación resumida -->
   <section class="content-section">
-    <h2>Education</h2>
+    <h2 data-i18n="education.title">Education</h2>
     <ul class="job-list" style="margin-top:8px;">
       <li>
-        <span class="job-period">Present</span>
-        <div class="job-role">PhD in Engineering</div>
+        <span class="job-period" data-i18n="edu.phd.period">Present</span>
+        <div class="job-role" data-i18n="edu.phd.role">PhD in Engineering</div>
         <div class="job-org">Universidad EAFIT — Colombia</div>
-        <div class="job-meta">
+        <div class="job-meta" data-i18n="edu.phd.meta">
           Beca de Excelencia Doctoral del Bicentenario, Colciencias (2020)
         </div>
       </li>
       <li>
         <span class="job-period">2021</span>
-        <div class="job-role">Master's in Applied Statistics</div>
+        <div class="job-role" data-i18n="edu.masters.role">Master's in Applied Statistics</div>
         <div class="job-org">Universidad Tecnológica de Bolívar (UTB)</div>
       </li>
       <li>
         <span class="job-period">2017</span>
-        <div class="job-role">Specialist in Advanced Mathematics</div>
+        <div class="job-role" data-i18n="edu.specialist.role">Specialist in Advanced Mathematics</div>
         <div class="job-org">UNICARTAGENA</div>
       </li>
       <li>
         <span class="job-period">2016</span>
-        <div class="job-role">B.Ed. in Mathematics</div>
+        <div class="job-role" data-i18n="edu.bed.role">B.Ed. in Mathematics</div>
         <div class="job-org">UNISUCRE</div>
       </li>
     </ul>
@@ -122,6 +126,73 @@
   Froylan José Jiménez Sánchez &nbsp;·&nbsp;
   <a href="mailto:fjsan10@gmail.com">fjsan10@gmail.com</a>
 </footer>
+
+<script>
+  const translations = {
+    en: {
+      'nav.home':            'Home',
+      'nav.research':        'Research',
+      'nav.teaching':        'Teaching',
+      'nav.projects':        'Projects',
+      'hero.subtitle':       'PhD Student in Engineering · EAFIT University &nbsp;|&nbsp; Data Analyst &amp; Applied Statistician',
+      'hero.bio':            'I was born and grew up in Colombia. I am currently a PhD candidate in Engineering at EAFIT University, where my research focuses on machine learning applied to spectral and sensor data. Before starting the PhD, I completed a Master\'s in Applied Statistics and a specialization in Advanced Mathematics. I have worked as a teacher, statistical consultant, and data analyst, and I am passionate about turning data into actionable decisions through analysis, automation, and visualization.',
+      'about.title':         'About',
+      'about.p1':            'My work sits at the intersection of statistics, machine learning, and applied data analysis. During my PhD I have worked with hyperspectral imaging and bioimpedance data to build non-destructive quality assessment models for agricultural products. Outside of research I enjoy building data tools: interactive dashboards, automated reporting pipelines, and web platforms that make data accessible to non-technical audiences.',
+      'about.p2':            'I am open to collaborations and opportunities in analytics, BI, and applied data science.',
+      'interests.title':     'Interests',
+      'interests.list':      'Machine learning &amp; statistical modeling &nbsp;·&nbsp; Data visualization &nbsp;·&nbsp; Educational technology &nbsp;·&nbsp; Football (soccer) &nbsp;·&nbsp; Stand-up comedy',
+      'education.title':     'Education',
+      'edu.phd.period':      'Present',
+      'edu.phd.role':        'PhD in Engineering',
+      'edu.phd.meta':        'Beca de Excelencia Doctoral del Bicentenario, Colciencias (2020)',
+      'edu.masters.role':    "Master's in Applied Statistics",
+      'edu.specialist.role': 'Specialist in Advanced Mathematics',
+      'edu.bed.role':        'B.Ed. in Mathematics',
+    },
+    es: {
+      'nav.home':            'Inicio',
+      'nav.research':        'Investigación',
+      'nav.teaching':        'Docencia',
+      'nav.projects':        'Proyectos',
+      'hero.subtitle':       'Estudiante de Doctorado en Ingeniería · Universidad EAFIT &nbsp;|&nbsp; Analista de Datos y Estadístico Aplicado',
+      'hero.bio':            'Nací y crecí en Colombia. Actualmente soy candidato a Doctor en Ingeniería en la Universidad EAFIT, donde mi investigación se centra en el aprendizaje automático aplicado a datos espectrales y de sensores. Antes del doctorado, completé una Maestría en Estadística Aplicada y una especialización en Matemáticas Avanzadas. He trabajado como docente, consultor estadístico y analista de datos, y me apasiona transformar los datos en decisiones concretas mediante análisis, automatización y visualización.',
+      'about.title':         'Acerca de mí',
+      'about.p1':            'Mi trabajo se sitúa en la intersección de la estadística, el aprendizaje automático y el análisis de datos aplicado. Durante el doctorado he trabajado con imágenes hiperespectrales y datos de bioimpedancia para desarrollar modelos de evaluación de calidad no destructivos en productos agrícolas. Fuera de la investigación, disfruto construir herramientas de datos: dashboards interactivos, pipelines de generación de reportes automatizados y plataformas web que hacen los datos accesibles a audiencias no técnicas.',
+      'about.p2':            'Estoy abierto a colaboraciones y oportunidades en analítica, inteligencia de negocios y ciencia de datos aplicada.',
+      'interests.title':     'Intereses',
+      'interests.list':      'Aprendizaje automático y modelado estadístico &nbsp;·&nbsp; Visualización de datos &nbsp;·&nbsp; Tecnología educativa &nbsp;·&nbsp; Fútbol &nbsp;·&nbsp; Stand-up comedy',
+      'education.title':     'Educación',
+      'edu.phd.period':      'Presente',
+      'edu.phd.role':        'Doctorado en Ingeniería',
+      'edu.phd.meta':        'Beca de Excelencia Doctoral del Bicentenario, Colciencias (2020)',
+      'edu.masters.role':    'Maestría en Estadística Aplicada',
+      'edu.specialist.role': 'Especialización en Matemáticas Avanzadas',
+      'edu.bed.role':        'Lic. en Matemáticas',
+    }
+  };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.getElementById('lang-toggle').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.title = lang === 'es' ? 'Froylan Jiménez — Analista de Datos' : 'Froylan Jiménez — Data Analyst';
+    localStorage.setItem('lang', lang);
+  }
+
+  function toggleLang() {
+    const current = localStorage.getItem('lang') || 'en';
+    setLang(current === 'en' ? 'es' : 'en');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setLang(localStorage.getItem('lang') || 'en');
+  });
+</script>
 
 </body>
 </html>

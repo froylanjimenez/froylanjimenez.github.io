@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,11 +12,15 @@
   <div class="nav-inner">
     <a class="site-title" href="index.html">Froylan Jiménez</a>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="research.html" class="active">Research</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="projects.html">Projects</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="research.html" class="active" data-i18n="nav.research">Research</a>
+      <a href="teaching.html" data-i18n="nav.teaching">Teaching</a>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
     </nav>
+    <button id="lang-toggle" onclick="toggleLang()"
+      style="font-size:14px;font-weight:500;color:#1a73e8;padding:6px 14px;
+             border-radius:20px;border:none;background:#e8f0fe;cursor:pointer;
+             font-family:inherit;transition:background 0.15s;margin-left:4px;">ES</button>
   </div>
 </header>
 
@@ -24,8 +28,8 @@
 
   <!-- Intereses de investigación -->
   <section class="content-section">
-    <h2>Research Interests</h2>
-    <p style="margin-top:14px; font-size:15px; color:#3c4043;">
+    <h2 data-i18n="research.interests.title">Research Interests</h2>
+    <p style="margin-top:14px; font-size:15px; color:#3c4043;" data-i18n="research.interests.p">
       My research focuses on the application of machine learning and statistical
       methods to sensor and spectral data, with an emphasis on non-destructive
       quality assessment in agriculture. I am also interested in experimental
@@ -36,7 +40,7 @@
 
   <!-- Publicaciones -->
   <section class="content-section">
-    <h2>Publications</h2>
+    <h2 data-i18n="pubs.title">Publications</h2>
     <ul class="pub-list">
 
       <li>
@@ -49,15 +53,15 @@
           <em>MDPI Computers</em>, Vol. 15, No. 3, 2026
         </div>
         <div class="pub-link">
-          <a href="https://www.mdpi.com/2073-431X/15/3/166" target="_blank">
+          <a href="https://www.mdpi.com/2073-431X/15/3/166" target="_blank" data-i18n="pub1.link">
             → View article
           </a>
         </div>
         <div style="margin-top:6px;">
           <span class="tag teal">Machine Learning</span>
           <span class="tag teal">Bioimpedance</span>
-          <span class="tag teal">Agriculture</span>
-          <span class="tag teal">Classification</span>
+          <span class="tag teal" data-i18n="tag.agriculture">Agriculture</span>
+          <span class="tag teal" data-i18n="tag.classification">Classification</span>
         </div>
       </li>
 
@@ -68,18 +72,18 @@
         <div class="pub-meta">
           Froylan Jiménez et al. &nbsp;·&nbsp;
           <em>Springer Lecture Notes in Computer Science</em>, 2023.
-          Chapter in: <em>Applied Computer Sciences in Engineering</em>
+          <span data-i18n="pub2.chapter">Chapter in:</span> <em>Applied Computer Sciences in Engineering</em>
         </div>
         <div class="pub-link">
           <a href="https://link.springer.com/chapter/10.1007/978-3-031-47372-2_21"
-             target="_blank">
+             target="_blank" data-i18n="pub2.link">
             → View chapter
           </a>
         </div>
         <div style="margin-top:6px;">
           <span class="tag teal">Hyperspectral Imaging</span>
           <span class="tag teal">Synthetic Data</span>
-          <span class="tag teal">Data Augmentation</span>
+          <span class="tag teal" data-i18n="tag.augmentation">Data Augmentation</span>
         </div>
       </li>
 
@@ -88,20 +92,20 @@
 
   <!-- Certificaciones académicas -->
   <section class="content-section">
-    <h2>Courses &amp; Certifications</h2>
+    <h2 data-i18n="courses.title">Courses &amp; Certifications</h2>
     <ul class="job-list" style="margin-top:8px;">
       <li>
         <span class="job-period">Stanford Online</span>
-        <div class="job-role">Statistical Learning</div>
-        <div class="job-meta">
+        <div class="job-role" data-i18n="course1.role">Statistical Learning</div>
+        <div class="job-meta" data-i18n="course1.meta">
           Based on <em>Elements of Statistical Learning</em> by Hastie, Tibshirani
           &amp; Friedman
         </div>
       </li>
       <li>
         <span class="job-period">Univ. of Michigan</span>
-        <div class="job-role">Applied Data Science with Python Specialization</div>
-        <div class="job-meta">Coursera — Data manipulation, visualization &amp; ML with Python</div>
+        <div class="job-role" data-i18n="course2.role">Applied Data Science with Python Specialization</div>
+        <div class="job-meta" data-i18n="course2.meta">Coursera — Data manipulation, visualization &amp; ML with Python</div>
       </li>
     </ul>
   </section>
@@ -112,6 +116,73 @@
   Froylan José Jiménez Sánchez &nbsp;·&nbsp;
   <a href="mailto:fjsan10@gmail.com">fjsan10@gmail.com</a>
 </footer>
+
+<script>
+  const translations = {
+    en: {
+      'nav.home':                'Home',
+      'nav.research':            'Research',
+      'nav.teaching':            'Teaching',
+      'nav.projects':            'Projects',
+      'research.interests.title':'Research Interests',
+      'research.interests.p':    'My research focuses on the application of machine learning and statistical methods to sensor and spectral data, with an emphasis on non-destructive quality assessment in agriculture. I am also interested in experimental design, statistical validation of models, and the use of synthetic data generation to overcome label scarcity in applied classification problems.',
+      'pubs.title':              'Publications',
+      'pub1.link':               '→ View article',
+      'pub2.chapter':            'Chapter in:',
+      'pub2.link':               '→ View chapter',
+      'tag.agriculture':         'Agriculture',
+      'tag.classification':      'Classification',
+      'tag.augmentation':        'Data Augmentation',
+      'courses.title':           'Courses &amp; Certifications',
+      'course1.role':            'Statistical Learning',
+      'course1.meta':            'Based on <em>Elements of Statistical Learning</em> by Hastie, Tibshirani &amp; Friedman',
+      'course2.role':            'Applied Data Science with Python Specialization',
+      'course2.meta':            'Coursera — Data manipulation, visualization &amp; ML with Python',
+    },
+    es: {
+      'nav.home':                'Inicio',
+      'nav.research':            'Investigación',
+      'nav.teaching':            'Docencia',
+      'nav.projects':            'Proyectos',
+      'research.interests.title':'Intereses de Investigación',
+      'research.interests.p':    'Mi investigación se centra en la aplicación de métodos de aprendizaje automático y estadística a datos de sensores y espectrales, con énfasis en la evaluación no destructiva de calidad en agricultura. También me interesa el diseño de experimentos, la validación estadística de modelos y el uso de generación de datos sintéticos para superar la escasez de etiquetas en problemas de clasificación aplicada.',
+      'pubs.title':              'Publicaciones',
+      'pub1.link':               '→ Ver artículo',
+      'pub2.chapter':            'Capítulo en:',
+      'pub2.link':               '→ Ver capítulo',
+      'tag.agriculture':         'Agricultura',
+      'tag.classification':      'Clasificación',
+      'tag.augmentation':        'Aumento de Datos',
+      'courses.title':           'Cursos y Certificaciones',
+      'course1.role':            'Aprendizaje Estadístico',
+      'course1.meta':            'Basado en <em>Elements of Statistical Learning</em> de Hastie, Tibshirani &amp; Friedman',
+      'course2.role':            'Especialización en Ciencia de Datos Aplicada con Python',
+      'course2.meta':            'Coursera — Manipulación de datos, visualización y ML con Python',
+    }
+  };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.getElementById('lang-toggle').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.title = lang === 'es' ? 'Investigación — Froylan Jiménez' : 'Research — Froylan Jiménez';
+    localStorage.setItem('lang', lang);
+  }
+
+  function toggleLang() {
+    const current = localStorage.getItem('lang') || 'en';
+    setLang(current === 'en' ? 'es' : 'en');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setLang(localStorage.getItem('lang') || 'en');
+  });
+</script>
 
 </body>
 </html>

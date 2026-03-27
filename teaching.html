@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,19 +12,23 @@
   <div class="nav-inner">
     <a class="site-title" href="index.html">Froylan Jiménez</a>
     <nav>
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="teaching.html" class="active">Teaching</a>
-      <a href="projects.html">Projects</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="research.html" data-i18n="nav.research">Research</a>
+      <a href="teaching.html" class="active" data-i18n="nav.teaching">Teaching</a>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
     </nav>
+    <button id="lang-toggle" onclick="toggleLang()"
+      style="font-size:14px;font-weight:500;color:#1a73e8;padding:6px 14px;
+             border-radius:20px;border:none;background:#e8f0fe;cursor:pointer;
+             font-family:inherit;transition:background 0.15s;margin-left:4px;">ES</button>
   </div>
 </header>
 
 <main>
 
   <section class="content-section">
-    <h2>Teaching Philosophy</h2>
-    <p style="margin-top:14px; font-size:15px; color:#3c4043;">
+    <h2 data-i18n="philosophy.title">Teaching Philosophy</h2>
+    <p style="margin-top:14px; font-size:15px; color:#3c4043;" data-i18n="philosophy.p">
       I believe that mathematics and statistics are most effectively learned
       when connected to real problems. My approach combines rigorous conceptual
       foundations with applied examples and data-driven tools. I have taught
@@ -35,21 +39,21 @@
 
   <!-- Universidad -->
   <section class="content-section">
-    <h2>University Teaching</h2>
+    <h2 data-i18n="uni.title">University Teaching</h2>
     <ul class="job-list" style="margin-top:8px;">
 
       <li>
         <span class="job-period">May – Jun 2021</span>
-        <div class="job-role">Design of Experiments</div>
-        <div class="job-org">Universidad de Sucre — Master's in Engineering</div>
-        <div class="job-meta">Graduate-level course on classical and modern experimental design.</div>
+        <div class="job-role" data-i18n="uni1.role">Design of Experiments</div>
+        <div class="job-org" data-i18n="uni1.org">Universidad de Sucre — Master's in Engineering</div>
+        <div class="job-meta" data-i18n="uni1.meta">Graduate-level course on classical and modern experimental design.</div>
       </li>
 
       <li>
         <span class="job-period">Aug 2018 – Dec 2019</span>
-        <div class="job-role">Undergraduate Courses</div>
-        <div class="job-org">Universidad de Sucre — Mathematics Department</div>
-        <div class="job-meta">
+        <div class="job-role" data-i18n="uni2.role">Undergraduate Courses</div>
+        <div class="job-org" data-i18n="uni2.org">Universidad de Sucre — Mathematics Department</div>
+        <div class="job-meta" data-i18n="uni2.meta">
           Calculus III &nbsp;·&nbsp; Analytic Geometry &nbsp;·&nbsp;
           Numerical Methods &nbsp;·&nbsp; Abstract Algebra I &amp; II &nbsp;·&nbsp;
           Mathematics I &amp; III &nbsp;·&nbsp; Design of Experiments
@@ -58,9 +62,9 @@
 
       <li>
         <span class="job-period">Apr – Nov 2019</span>
-        <div class="job-role">Coordinator — Regional Mathematics Olympiad</div>
+        <div class="job-role" data-i18n="uni3.role">Coordinator — Regional Mathematics Olympiad</div>
         <div class="job-org">Universidad de Sucre, Sincelejo</div>
-        <div class="job-meta">
+        <div class="job-meta" data-i18n="uni3.meta">
           Organized and coordinated the regional competition, promoting mathematical
           interest among high-school students in the Sucre department.
         </div>
@@ -71,16 +75,16 @@
 
   <!-- Bachillerato -->
   <section class="content-section">
-    <h2>K–12 Teaching</h2>
+    <h2 data-i18n="k12.title">K–12 Teaching</h2>
     <ul class="job-list" style="margin-top:8px;">
 
       <li>
         <span class="job-period">Jan 2024 – Present</span>
-        <div class="job-role">Mathematics, Geometry &amp; Physics Teacher</div>
+        <div class="job-role" data-i18n="k12a.role">Mathematics, Geometry &amp; Physics Teacher</div>
         <div class="job-org">
           Concentración Educativa del Sur de Montelíbano
         </div>
-        <div class="job-meta">
+        <div class="job-meta" data-i18n="k12a.meta">
           Designed and implemented end-of-term assessments for over
           <strong>2,000 students</strong>. Created interactive Looker Studio
           dashboards for performance tracking, accessible to parents, teachers,
@@ -95,9 +99,9 @@
 
       <li>
         <span class="job-period">Jan 2020 – Jan 2024</span>
-        <div class="job-role">Mathematics, Geometry &amp; Computer Science Teacher</div>
+        <div class="job-role" data-i18n="k12b.role">Mathematics, Geometry &amp; Computer Science Teacher</div>
         <div class="job-org">Fundación Educativa de Montelíbano</div>
-        <div class="job-meta">
+        <div class="job-meta" data-i18n="k12b.meta">
           Four years of teaching across all secondary grades, with a focus on
           developing quantitative reasoning and problem-solving skills.
         </div>
@@ -112,6 +116,77 @@
   Froylan José Jiménez Sánchez &nbsp;·&nbsp;
   <a href="mailto:fjsan10@gmail.com">fjsan10@gmail.com</a>
 </footer>
+
+<script>
+  const translations = {
+    en: {
+      'nav.home':       'Home',
+      'nav.research':   'Research',
+      'nav.teaching':   'Teaching',
+      'nav.projects':   'Projects',
+      'philosophy.title': 'Teaching Philosophy',
+      'philosophy.p':   'I believe that mathematics and statistics are most effectively learned when connected to real problems. My approach combines rigorous conceptual foundations with applied examples and data-driven tools. I have taught courses ranging from high-school mathematics to graduate-level experimental design, always trying to make abstract ideas concrete and actionable.',
+      'uni.title':      'University Teaching',
+      'uni1.role':      'Design of Experiments',
+      'uni1.org':       'Universidad de Sucre — Master\'s in Engineering',
+      'uni1.meta':      'Graduate-level course on classical and modern experimental design.',
+      'uni2.role':      'Undergraduate Courses',
+      'uni2.org':       'Universidad de Sucre — Mathematics Department',
+      'uni2.meta':      'Calculus III &nbsp;·&nbsp; Analytic Geometry &nbsp;·&nbsp; Numerical Methods &nbsp;·&nbsp; Abstract Algebra I &amp; II &nbsp;·&nbsp; Mathematics I &amp; III &nbsp;·&nbsp; Design of Experiments',
+      'uni3.role':      'Coordinator — Regional Mathematics Olympiad',
+      'uni3.meta':      'Organized and coordinated the regional competition, promoting mathematical interest among high-school students in the Sucre department.',
+      'k12.title':      'K–12 Teaching',
+      'k12a.role':      'Mathematics, Geometry &amp; Physics Teacher',
+      'k12a.meta':      'Designed and implemented end-of-term assessments for over <strong>2,000 students</strong>. Created interactive Looker Studio dashboards for performance tracking, accessible to parents, teachers, and school administrators.<br><a href="https://lookerstudio.google.com/u/0/reporting/aea7a0ff-e4d2-4371-a83a-7ba7e2193996/page/p_zyp97agatd" target="_blank" style="font-size:13px;">→ View student dashboard</a>',
+      'k12b.role':      'Mathematics, Geometry &amp; Computer Science Teacher',
+      'k12b.meta':      'Four years of teaching across all secondary grades, with a focus on developing quantitative reasoning and problem-solving skills.',
+    },
+    es: {
+      'nav.home':       'Inicio',
+      'nav.research':   'Investigación',
+      'nav.teaching':   'Docencia',
+      'nav.projects':   'Proyectos',
+      'philosophy.title': 'Filosofía de Enseñanza',
+      'philosophy.p':   'Creo que las matemáticas y la estadística se aprenden mejor cuando se conectan con problemas reales. Mi enfoque combina fundamentos conceptuales rigurosos con ejemplos aplicados y herramientas basadas en datos. He impartido cursos desde matemáticas de bachillerato hasta diseño experimental a nivel de posgrado, siempre intentando hacer concretas y accionables las ideas abstractas.',
+      'uni.title':      'Docencia Universitaria',
+      'uni1.role':      'Diseño de Experimentos',
+      'uni1.org':       'Universidad de Sucre — Maestría en Ingeniería',
+      'uni1.meta':      'Curso de posgrado sobre diseño experimental clásico y moderno.',
+      'uni2.role':      'Cursos de Pregrado',
+      'uni2.org':       'Universidad de Sucre — Departamento de Matemáticas',
+      'uni2.meta':      'Cálculo III &nbsp;·&nbsp; Geometría Analítica &nbsp;·&nbsp; Métodos Numéricos &nbsp;·&nbsp; Álgebra Abstracta I y II &nbsp;·&nbsp; Matemáticas I y III &nbsp;·&nbsp; Diseño de Experimentos',
+      'uni3.role':      'Coordinador — Olimpiada Regional de Matemáticas',
+      'uni3.meta':      'Organizó y coordinó la competencia regional, promoviendo el interés matemático entre estudiantes de bachillerato del departamento de Sucre.',
+      'k12.title':      'Docencia en Bachillerato',
+      'k12a.role':      'Docente de Matemáticas, Geometría y Física',
+      'k12a.meta':      'Diseñó e implementó evaluaciones de fin de período para más de <strong>2.000 estudiantes</strong>. Creó dashboards interactivos en Looker Studio para seguimiento del desempeño, accesibles a padres, docentes y directivos.<br><a href="https://lookerstudio.google.com/u/0/reporting/aea7a0ff-e4d2-4371-a83a-7ba7e2193996/page/p_zyp97agatd" target="_blank" style="font-size:13px;">→ Ver dashboard estudiantil</a>',
+      'k12b.role':      'Docente de Matemáticas, Geometría e Informática',
+      'k12b.meta':      'Cuatro años de docencia en todos los grados de secundaria, con énfasis en el desarrollo del razonamiento cuantitativo y la resolución de problemas.',
+    }
+  };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.getElementById('lang-toggle').textContent = lang === 'es' ? 'EN' : 'ES';
+    document.title = lang === 'es' ? 'Docencia — Froylan Jiménez' : 'Teaching — Froylan Jiménez';
+    localStorage.setItem('lang', lang);
+  }
+
+  function toggleLang() {
+    const current = localStorage.getItem('lang') || 'en';
+    setLang(current === 'en' ? 'es' : 'en');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setLang(localStorage.getItem('lang') || 'en');
+  });
+</script>
 
 </body>
 </html>
