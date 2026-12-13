@@ -1,0 +1,292 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODO PSICODÉLICO · v2.0
+   Todo vive bajo html.psy: sin esa clase, el sitio se ve exactamente igual
+   que el diseño clásico de style.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Botón flotante (visible en ambos modos) ───────────────────────────────── */
+#psy-toggle {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  font: 600 14px/1 "Space Grotesk", "Google Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.02em;
+  color: #202124;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(from var(--psy-angle, 0deg),
+      #ff3cac, #f9f871, #2bffb0, #2b86c5, #784ba0, #ff3cac) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 28px rgba(120, 75, 160, 0.28);
+  cursor: pointer;
+  animation: psy-spin-border 4s linear infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#psy-toggle:hover {
+  transform: translateX(-50%) translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 36px rgba(255, 60, 172, 0.35);
+}
+#psy-toggle:focus-visible { outline: 3px solid #2b86c5; outline-offset: 3px; }
+#psy-toggle .psy-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: conic-gradient(#ff3cac, #f9f871, #2bffb0, #2b86c5, #ff3cac);
+  animation: psy-rotate 2s linear infinite;
+}
+
+@property --psy-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes psy-spin-border { to { --psy-angle: 360deg; } }
+@keyframes psy-rotate { to { transform: rotate(360deg); } }
+
+body { padding-bottom: 72px; }   /* espacio para el botón */
+
+/* ── Lienzo de fondo y capas ───────────────────────────────────────────────── */
+#psy-bg, #psy-veil { display: none; }
+
+html.psy #psy-bg {
+  display: block;
+  position: fixed;
+  inset: -40px;                       /* margen para que el desenfoque no deje bordes */
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  z-index: -2;
+  filter: blur(28px) saturate(1.35);
+}
+html.psy #psy-veil {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(7, 3, 15, 0.15), rgba(7, 3, 15, 0.7) 75%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+  mix-blend-mode: normal;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+html.psy body {
+  background: #07030f;
+  color: #f4f0ff;
+  font-family: "Space Grotesk", "Google Sans", "Segoe UI", Arial, sans-serif;
+}
+html.psy a { color: #7ee8fa; }
+html.psy ::selection { background: #ff3cac; color: #fff; }
+
+/* El texto con estilos en línea (color:#3c4043) necesita !important */
+html.psy main p,
+html.psy main li,
+html.psy .interests { color: rgba(244, 240, 255, 0.82) !important; }
+
+/* ── Navegación de cristal ─────────────────────────────────────────────────── */
+html.psy header {
+  background: rgba(10, 5, 22, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+html.psy .site-title {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+html.psy .site-title:hover { color: #f9f871; }
+html.psy nav a { color: rgba(244, 240, 255, 0.7); }
+html.psy nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+html.psy nav a.active {
+  color: #fff;
+  background: linear-gradient(120deg, #ff3cac, #784ba0, #2b86c5);
+  background-size: 200% 200%;
+  animation: psy-flow 6s ease infinite;
+}
+html.psy #lang-toggle {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ── Héroe ─────────────────────────────────────────────────────────────────── */
+html.psy .hero {
+  border-bottom: none;
+  padding-top: 24px;
+}
+html.psy .avatar {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(255, 60, 172, 0.8);
+  animation: psy-float 6s ease-in-out infinite;
+}
+html.psy .avatar::before,
+html.psy .avatar::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+html.psy .avatar::before {
+  inset: -6px;
+  background: conic-gradient(#ff3cac, #f9f871, #2bffb0, #2b86c5, #784ba0, #ff3cac);
+  animation: psy-rotate 5s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(255, 60, 172, 0.55));
+}
+html.psy .avatar::after {
+  inset: 4px;
+  background: radial-gradient(circle at 30% 25%, #2a1450, #0b0518 70%);
+}
+
+html.psy .hero h1 {
+  font-size: clamp(30px, 5.4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #ff3cac, #f9f871, #2bffb0, #2b86c5, #ff3cac);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: psy-flow 8s linear infinite;
+  margin-bottom: 12px;
+}
+html.psy .hero .subtitle { color: rgba(244, 240, 255, 0.75); }
+
+html.psy .contact-links a {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+html.psy .contact-links a:hover {
+  background: rgba(255, 60, 172, 0.22);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(255, 60, 172, 0.45);
+}
+
+/* Botón grande de GitHub en Proyectos (tiene estilos en línea) */
+html.psy main a[style*="background:#e8f0fe"] {
+  color: #fff !important;
+  background: linear-gradient(120deg, #ff3cac, #784ba0, #2b86c5) !important;
+  background-size: 200% 200% !important;
+  animation: psy-flow 6s ease infinite;
+  box-shadow: 0 0 28px rgba(255, 60, 172, 0.4);
+}
+
+/* ── Tarjetas de cristal ───────────────────────────────────────────────────── */
+html.psy .content-section {
+  position: relative;
+  padding: 28px 30px;
+  border-radius: 22px;
+  background: rgba(14, 7, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+html.psy .content-section:hover,
+html.psy .content-section.psy-in:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 60, 172, 0.4);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4), 0 0 40px rgba(120, 75, 160, 0.35);
+}
+html.psy .content-section h2 {
+  color: #fff;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  border-bottom: none;
+  padding-bottom: 8px;
+  background:
+    linear-gradient(90deg, #ff3cac, #2bffb0) left bottom / 100% 3px no-repeat;
+}
+
+/* Entrada al hacer scroll */
+html.psy .psy-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.psy .psy-reveal.psy-in { opacity: 1; transform: none; }
+
+/* ── Listas ────────────────────────────────────────────────────────────────── */
+html.psy .pub-list li,
+html.psy .job-list li,
+html.psy .project-list li { border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+html.psy .job-role,
+html.psy .proj-name,
+html.psy .pub-title { color: #fff !important; }
+html.psy .job-org { color: rgba(244, 240, 255, 0.85) !important; }
+html.psy .job-meta,
+html.psy .proj-meta,
+html.psy .pub-meta,
+html.psy .job-period { color: rgba(244, 240, 255, 0.6) !important; }
+html.psy .job-period { font-variant-numeric: tabular-nums; }
+
+html.psy .tag,
+html.psy .tag.teal {
+  color: #fff;
+  background: linear-gradient(rgba(14, 7, 30, 0.85), rgba(14, 7, 30, 0.85)) padding-box,
+              linear-gradient(90deg, #ff3cac, #2b86c5, #2bffb0) border-box;
+  border: 1px solid transparent;
+}
+
+/* ── Pie ───────────────────────────────────────────────────────────────────── */
+html.psy footer {
+  color: rgba(244, 240, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Botón en modo psicodélico ─────────────────────────────────────────────── */
+html.psy #psy-toggle {
+  color: #fff;
+  background:
+    linear-gradient(rgba(10, 5, 22, 0.8), rgba(10, 5, 22, 0.8)) padding-box,
+    conic-gradient(from var(--psy-angle, 0deg),
+      #ff3cac, #f9f871, #2bffb0, #2b86c5, #784ba0, #ff3cac) border-box;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 30px rgba(255, 60, 172, 0.45);
+}
+
+/* ── Animaciones compartidas ───────────────────────────────────────────────── */
+@keyframes psy-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes psy-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* Transición de entrada: círculo que se expande desde el botón */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ── Responsive y accesibilidad ────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  html.psy .content-section { padding: 22px 18px; border-radius: 18px; }
+  #psy-toggle { bottom: 14px; padding: 11px 18px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #psy-toggle, #psy-toggle .psy-dot,
+  html.psy *, html.psy *::before, html.psy *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.psy .psy-reveal { opacity: 1; transform: none; }
+}
