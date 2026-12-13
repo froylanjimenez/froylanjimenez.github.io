@@ -156,6 +156,7 @@
     if (on) { loadFont(); startBackground(); enableReveal(); }
     else stopBackground();
     updateLabel();
+    document.dispatchEvent(new CustomEvent('psy:change', { detail: { on } }));
   }
 
   button.addEventListener('click', () => {
